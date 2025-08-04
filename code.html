@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroConnect - Your Personal Astrology Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .stellar-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            background: white;
+        }
+        
+        .stellar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            z-index: 10;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rating-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .chat-bubble {
+            position: relative;
+            max-width: 70%;
+            padding: 15px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .user-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            align-self: flex-end;
+            margin-left: 30%;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .astro-bubble {
+            background-color: #f1f1f1;
+            color: #333;
+            align-self: flex-start;
+            margin-right: 30%;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .zodiac-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d2e743d0-74d7-4158-975a-47930705f2f5.png" alt="AstroConnect logo with crescent moon and stars in purple and gold colors" class="rounded-full" />
+                    <span class="text-xl font-bold">AstroConnect</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Consult</a>
+                    <a href="#" class="nav-link">Astrologers</a>
+                    <a href="#" class="nav-link">Horoscope</a>
+                    <a href="#" class="nav-link">Reports</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 bg-white text-purple-700 rounded-full font-medium hover:bg-gray-100 transition">Login</button>
+                    <button class="px-4 py-2 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white rounded-full font-medium hover:opacity-90 transition">Sign Up</button>
+                </div>
+                
+                <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2">
+                <a href="#" class="block py-2 px-4 hover:bg-purple-700 rounded">Home</a>
+                <a href="#" class="block py-2 px-4 hover:bg-purple-700 rounded">Consult</a>
+                <a href="#" class="block py-2 px-4 hover:bg-purple-700 rounded">Astrologers</a>
+                <a href="#" class="block py-2 px-4 hover:bg-purple-700 rounded">Horoscope</a>
+                <a href="#" class="block py-2 px-4 hover:bg-purple-700 rounded">Reports</a>
+                <div class="mt-2 pt-2 border-t border-purple-500">
+                    <button class="w-full block text-left py-2 px-4 hover:bg-purple-700 rounded">Login</button>
+                    <button class="w-full block text-left py-2 px-4 hover:bg-purple-700 rounded">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Your Personal Cosmic Connection</h1>
+                <p class="text-xl md:text-2xl font-light mb-8">Get accurate astrological predictions and guidance from verified astrologers anytime, anywhere.</p>
+                
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-full flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i> 99% Accuracy
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-full flex items-center">
+                        <i class="fas fa-user-shield mr-2"></i> Verified Experts
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-full flex items-center">
+                        <i class="fas fa-clock mr-2"></i> 24/7 Availability
+                    </div>
+                </div>
+                
+                <button class="px-8 py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white rounded-full font-bold text-lg hover:opacity-90 transition flex items-center">
+                    Talk to Astrologer Now <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center relative">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/079e4a0a-41e9-4d59-af0b-af4661d599b0.png" alt="Astrologer reading horoscope chart with cosmic elements floating around, purple and gold theme" class="zodiac-animation" />
+                <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-purple-900/50 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Options -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Choose Your Consultation</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Select from our variety of consultation options to get the guidance you need.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Chat -->
+                <div class="stellar-card p-6 text-center cursor-pointer">
+                    <div class="feature-badge"><i class="fas fa-bolt"></i></div>
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-comments text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Live Chat</h3>
+                    <p class="text-gray-600 mb-4">Instant messaging with astrologers</p>
+                    <p class="text-purple-600 font-bold">₹5/min</p>
+                    <button class="mt-4 px-6 py-2 bg-purple-100 text-purple-700 rounded-full hover:bg-purple-200 transition">Select</button>
+                </div>
+                
+                <!-- Call -->
+                <div class="stellar-card p-6 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-phone-alt text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Phone Call</h3>
+                    <p class="text-gray-600 mb-4">Voice consultation with experts</p>
+                    <p class="text-blue-600 font-bold">₹8/min</p>
+                    <button class="mt-4 px-6 py-2 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition">Select</button>
+                </div>
+                
+                <!-- Video -->
+                <div class="stellar-card p-6 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+                        <i class="fas fa-video text-green-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Video Call</h3>
+                    <p class="text-gray-600 mb-4">Face-to-face consultation</p>
+                    <p class="text-green-600 font-bold">₹10/min</p>
+                    <button class="mt-4 px-6 py-2 bg-green-100 text-green-700 rounded-full hover:bg-green-200 transition">Select</button>
+                </div>
+                
+                <!-- Report -->
+                <div class="stellar-card p-6 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-indigo-100 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-indigo-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Detailed Report</h3>
+                    <p class="text-gray-600 mb-4">Personalized horoscope analysis</p>
+                    <p class="text-indigo-600 font-bold">₹499</p>
+                    <button class="mt-4 px-6 py-2 bg-indigo-100 text-indigo-700 rounded-full hover:bg-indigo-200 transition">Select</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Astrologers -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Top Astrologers</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Consult with our verified and experienced astrological experts.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Astrologer 1 -->
+                <div class="stellar-card overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/48ba1b53-0743-429c-b43f-e00c594ea86f.png" alt="Senior male astrologer with white beard wearing traditional clothes, holding astrological charts, sitting in a temple-like setting" class="w-full h-64 object-cover" />
+                        <div class="absolute bottom-4 left-4">
+                            <div class="rating-circle bg-green-600">4.9</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Pandit Ravi Shankar</h3>
+                                <p class="text-gray-600">Vedic Astrology, Numerology</p>
+                            </div>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 text-sm ml-1">(1289)</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">With 35+ years of experience, Pandit Ravi provides accurate predictions and remedies for all life problems.</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">₹8/min</p>
+                            </div>
+                            <button class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition">Consult Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Astrologer 2 -->
+                <div class="stellar-card overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/198eec9b-f026-4a30-9762-afd7f4ff9362.png" alt="Middle-aged female astrologer in modern attire with tarot cards spread on table, warm lighting, indoor garden background" class="w-full h-64 object-cover" />
+                        <div class="absolute bottom-4 left-4">
+                            <div class="rating-circle bg-green-600">4.8</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Dr. Priya Sharma</h3>
+                                <p class="text-gray-600">Tarot, KP Astrology</p>
+                            </div>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-600 text-sm ml-1">(935)</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Specializes in love, relationships and career readings with tarot and KP astrology for 20+ years.</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">₹7/min</p>
+                            </div>
+                            <button class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition">Consult Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Astrologer 3 -->
+                <div class="stellar-card overflow-hidden">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bbebc141-b844-4d5f-a3c3-68fe5b8d9968.png" alt="Young male astrologer with modern look, analyzing zodiac wheel on digital tablet, contemporary office setting" class="w-full h-64 object-cover" />
+                        <div class="absolute bottom-4 left-4">
+                            <div class="rating-circle bg-green-600">4.7</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Acharya Vivek</h3>
+                                <p class="text-gray-600">Western Astrology, Prashna</p>
+                            </div>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 text-sm ml-1">(847)</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Modern astrologer blending traditional techniques with contemporary insights for business and finance.</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">₹6/min</p>
+                            </div>
+                            <button class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition">Consult Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="px-8 py-3 border border-purple-600 text-purple-600 rounded-full font-bold hover:bg-purple-600 hover:text-white transition">View All Astrologers (50+)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Demo -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Experience Our Live Chat</h2>
+                    <p class="text-gray-600 mb-6">Connect instantly with our astrologers through our secure chat platform. Get quick answers to your pressing questions with privacy as our priority.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-shield-alt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">100% Secure & Private</h4>
+                                <p class="text-gray-600">Your chats are encrypted and completely confidential.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-bolt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Instant Connection</h4>
+                                <p class="text-gray-600">Get connected with an available astrologer in seconds.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-rupee-sign text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Pay Per Minute</h4>
+                                <p class="text-gray-600">Only pay for the time you actually spend in consultation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-8 px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full font-bold hover:opacity-90 transition">Start Chat Now</button>
+                </div>
+                
+                <div class="lg:w-1/2 bg-gray-50 rounded-xl p-6 shadow-lg">
+                    <div class="bg-white rounded-lg overflow-hidden border border-gray-200">
+                        <!-- Chat Header -->
+                        <div class="bg-purple-600 text-white p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/083cb451-885c-4ce2-9d3d-756f034642aa.png" alt="Astrologer profile picture showing a middle-aged woman in traditional Indian attire with kind eyes" class="w-10 h-10 rounded-full mr-3" />
+                                <div>
+                                    <h4 class="font-bold">Dr. Priya Sharma</h4>
+                                    <div class="flex items-center text-xs">
+                                        <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1"></span> Online
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-white">
+                                <i class="fas fa-ellipsis-v cursor-pointer"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Body -->
+                        <div class="h-96 overflow-y-auto p-4 flex flex-col" id="chat-demo">
+                            <div class="flex flex-col space-y-4">
+                                <!-- Astrologer Message -->
+                                <div class="chat-bubble astro-bubble">
+                                    <p>Namaste! I'm Dr. Priya Sharma. How may I help you today?</p>
+                                    <p class="text-xs text-gray-500 mt-1">10:05 AM</p>
+                                </div>
+                                
+                                <!-- User Message -->
+                                <div class="chat-bubble user-bubble">
+                                    <p>Hello Dr. Priya, I'm having career-related concerns. When will I find a new job?</p>
+                                    <p class="text-xs text-white opacity-80 mt-1">10:06 AM</p>
+                                </div>
+                                
+                                <!-- Astrologer Message -->
+                                <div class="chat-bubble astro-bubble">
+                                    <p>I see Mars in your 10th house suggesting new opportunities in August. Your current planetary positions indicate...</p>
+                                    <p class="text-xs text-gray-500 mt-1">10:07 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Footer -->
+                        <div class="border-t border-gray-200 p-3">
+                            <div class="flex items-center">
+                                <input type="text" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                                <button class="ml-2 w-10 h-10 rounded-full bg-purple-600 text-white hover:bg-purple-700 flex items-center justify-center">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our Clients Say</h2>
+                <p class="opacity-90 max-w-2xl mx-auto">Thousands of people have found guidance and clarity through our services.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="stellar-card bg-white bg-opacity-10 backdrop-blur-sm p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e468f190-a235-41de-93f1-6346a6901cfd.png" alt="Happy young woman in professional attire, smiling confidently" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Ananya Patel</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic opacity-90">"Pandit Ravi's predictions about my career move were spot on! Got the job exactly when he said I would. Highly recommend!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="stellar-card bg-white bg-opacity-10 backdrop-blur-sm p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7ad31cef-8b3b-4940-920c-0c75fb9efa76.png" alt="Middle-aged businessman looking serious but satisfied, formal shirt and tie" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Rahul Mehta</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic opacity-90">"Acharya Vivek's financial astrology guidance helped me make the right investment decisions at the right time."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="stellar-card bg-white bg-opacity-10 backdrop-blur-sm p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/973abb1b-bf56-4950-8f75-40c81144ccfa.png" alt="Young couple smiling happily, dressed casually for a sunny day out" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Sanjay & Neha</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic opacity-90">"Dr. Priya's relationship counseling through tarot helped us understand each other better. We're now happily married!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horoscope Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Today's Horoscope</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Check what the stars have in store for you today</p>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-center">
+                <!-- Aries -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/17e2502a-0cb5-433f-bbcc-0a316121b289.png" alt="Aries zodiac symbol with fire element representation, vibrant red and gold colors" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Aries</h3>
+                    <p class="text-sm text-gray-600">March 21 - April 19</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★★☆ 4/5</div>
+                </div>
+                
+                <!-- Taurus -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1163fbbd-7569-4524-95cc-d98e2d8e049a.png" alt="Taurus zodiac symbol with earth element representation, green and brown natural tones" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Taurus</h3>
+                    <p class="text-sm text-gray-600">April 20 - May 20</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★☆☆ 3/5</div>
+                </div>
+                
+                <!-- Gemini -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/453fb255-7a2c-40d3-8aae-475c19536345.png" alt="Gemini zodiac symbol with air element theme, yellow and blue colors symbolizing twins" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Gemini</h3>
+                    <p class="text-sm text-gray-600">May 21 - June 20</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★☆☆ 3/5</div>
+                </div>
+                
+                <!-- Cancer -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5941ded3-bd96-4295-95a2-99e20b88fa34.png" alt="Cancer zodiac symbol with water element design, silver and blue flowing colors" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Cancer</h3>
+                    <p class="text-sm text-gray-600">June 21 - July 22</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★★★ 5/5</div>
+                </div>
+                
+                <!-- Leo -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ddda5ea2-9393-402b-aa0f-0f55c4c29c0e.png" alt="Leo zodiac symbol with majestic lion imagery, golden and orange fiery tones" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Leo</h3>
+                    <p class="text-sm text-gray-600">July 23 - Aug 22</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★★☆ 4/5</div>
+                </div>
+                
+                <!-- Virgo -->
+                <div class="stellar-card p-4 cursor-pointer hover:shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c3e4216b-de9c-4bcb-96d8-ae5b92bc6fa6.png" alt="Virgo zodiac symbol with earth element, muted green and brown tones, maiden imagery" class="w-16 h-16 mx-auto mb-3" />
+                    <h3 class="font-bold text-gray-800 mb-1">Virgo</h3>
+                    <p class="text-sm text-gray-600">Aug 23 - Sept 22</p>
+                    <div class="mt-2 text-xs py-1 px-2 bg-purple-100 text-purple-800 rounded-full inline-block">★★★☆☆ 3/5</div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="px-8 py-3 bg-purple-600 text-white rounded-full font-bold hover:bg-purple-700 transition">View Complete Horoscope</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Find answers to common questions about our astrology services</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ 1 -->
+                <div class="stellar-card bg-white mb-4 overflow-hidden">
+                    <div class="flex justify-between items-center p-5 cursor-pointer" id="faq1">
+                        <h3 class="font-bold text-gray-800">How accurate are the predictions?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transition transform duration-300" id="faq1-icon"></i>
+                    </div>
+                    <div class="px-5 pb-5 hidden" id="faq1-content">
+                        <p class="text-gray-600">Our astrologers maintain an average accuracy rate of over 90% based on customer feedback. However, astrology is interpretive and based on planetary influences which can change. The more details you provide about your situation, the more accurate the reading can be.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="stellar-card bg-white mb-4 overflow-hidden">
+                    <div class="flex justify-between items-center p-5 cursor-pointer" id="faq2">
+                        <h3 class="font-bold text-gray-800">What information do I need to provide?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transition transform duration-300" id="faq2-icon"></i>
+                    </div>
+                    <div class="px-5 pb-5 hidden" id="faq2-content">
+                        <p class="text-gray-600">For the most accurate reading, you'll need to provide your exact birth details: date, time (as accurate as possible), and place of birth. For specific questions, additional context about your situation helps the astrologer provide more tailored guidance.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="stellar-card bg-white mb-4 overflow-hidden">
+                    <div class="flex justify-between items-center p-5 cursor-pointer" id="faq3">
+                        <h3 class="font-bold text-gray-800">How does payment work?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transition transform duration-300" id="faq3-icon"></i>
+                    </div>
+                    <div class="px-5 pb-5 hidden" id="faq3-content">
+                        <p class="text-gray-600">For chat and call consultations, you pay per minute. You'll be charged only for the actual time spent in consultation. Reports and other services have fixed pricing. We accept all major credit/debit cards, UPI, net banking, and popular wallets.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="stellar-card bg-white mb-4 overflow-hidden">
+                    <div class="flex justify-between items-center p-5 cursor-pointer" id="faq4">
+                        <h3 class="font-bold text-gray-800">Can I get a consultation in my regional language?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transition transform duration-300" id="faq4-icon"></i>
+                    </div>
+                    <div class="px-5 pb-5 hidden" id="faq4-content">
+                        <p class="text-gray-600">Yes, we have astrologers fluent in Hindi, English, Tamil, Telugu, Bengali, Marathi, Gujarati, and Kannada. You can filter astrologers by language when booking a consultation.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="stellar-card bg-white mb-4 overflow-hidden">
+                    <div class="flex justify-between items-center p-5 cursor-pointer" id="faq5">
+                        <h3 class="font-bold text-gray-800">What if I'm not satisfied with my consultation?</h3>
+                        <i class="fas fa-chevron-down text-purple-600 transition transform duration-300" id="faq5-icon"></i>
+                    </div>
+                    <div class="px-5 pb-5 hidden" id="faq5-content">
+                        <p class="text-gray-600">We offer a satisfaction guarantee. If you're not happy with your consultation for any reason, you can request a refund within 24 hours. We'll also work to match you with a different astrologer better suited to your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Explore Your Destiny?</h2>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-8">Connect with our expert astrologers now and gain clarity about your life's journey.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="px-8 py-3 bg-white text-purple-600 rounded-full font-bold hover:bg-gray-100 transition">Chat Instantly</button>
+                <button class="px-8 py-3 border border-white text-white rounded-full font-bold hover:bg-white hover:bg-opacity-10 transition">Book Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/169648ab-e759-410a-af49-519e68e16637.png" alt="AstroConnect logo in white version with simplified moon and star symbols" class="mr-2" />
+                        <span class="text-xl font-bold">AstroConnect</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted cosmic guide for accurate astrology predictions and spiritual counseling.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Live Chat</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Call Consultation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Video Call</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Detailed Reports</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Horoscope</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Our Astrologers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Testimonials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-purple-400"></i>
+                            <span class="text-gray-400">123 Cosmic Lane, Star City, Universe 100001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-purple-400"></i>
+                            <span class="text-gray-400">+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-purple-400"></i>
+                            <span class="text-gray-400">contact@astroconnect.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2023 AstroConnect. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // FAQ accordion
+        const faqItems = [
+            { id: 'faq1', content: 'faq1-content', icon: 'faq1-icon' },
+            { id: 'faq2', content: 'faq2-content', icon: 'faq2-icon' },
+            { id: 'faq3', content: 'faq3-content', icon: 'faq3-icon' },
+            { id: 'faq4', content: 'faq4-content', icon: 'faq4-icon' },
+            { id: 'faq5', content: 'faq5-content', icon: 'faq5-icon' }
+        ];
+        
+        faqItems.forEach(item => {
+            const trigger = document.getElementById(item.id);
+            const content = document.getElementById(item.content);
+            const icon = document.getElementById(item.icon);
+            
+            trigger.addEventListener('click', () => {
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+        
+        // Auto-scroll chat demo
+        setTimeout(() => {
+            const chatDemo = document.getElementById('chat-demo');
+            const chatBubbles = [
+                {
+                    type: 'astro',
+                    text: 'Based on your chart, I recommend focusing on networking in August when Mercury aligns favorably...',
+                    time: '10:08 AM'
+                },
+                {
+                    type: 'user',
+                    text: 'Thank you so much! This gives me hope and direction.',
+                    time: '10:09 AM'
+                }
+            ];
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i >= chatBubbles.length) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                const bubble = document.createElement('div');
+                bubble.className = `chat-bubble ${chatBubbles[i].type}-bubble`;
+                
+                bubble.innerHTML = `
+                    <p>${chatBubbles[i].text}</p>
+                    <p class="text-xs ${chatBubbles[i].type === 'user' ? 'text-white opacity-80' : 'text-gray-500'} mt-1">${chatBubbles[i].time}</p>
+                `;
+                
+                chatDemo.appendChild(bubble);
+                chatDemo.scrollTop = chatDemo.scrollHeight;
+                i++;
+            }, 2000);
+        }, 3000);
+    </script>
+</body>
+</html>
+
